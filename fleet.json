@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "fleet": {
+    "name": "hermes-home-fleet",
+    "controller": "mac-studio",
+    "primary_agent": "mac-studio",
+    "state_dir": ".state"
+  },
+  "defaults": {
+    "connect_timeout_seconds": 3,
+    "command_timeout_seconds": 1800,
+    "ssh_port": 22
+  },
+  "nodes": {
+    "mac-mini": {
+      "host_env": "IP_MAC_MINI",
+      "user_env": "USERNAME_MAC_MINI",
+      "role": "elastic-worker",
+      "required": false,
+      "priority": 20,
+      "capabilities": ["orchestration", "queue", "tools", "shell", "parallel-worker"]
+    },
+    "mac-studio": {
+      "host_env": "IP_MAC_STUDIO",
+      "user_env": "USERNAME_MAC_STUDIO",
+      "role": "controller",
+      "required": true,
+      "local": true,
+      "priority": 10,
+      "capabilities": ["hermes-loop", "llm-large", "reasoning", "orchestration", "queue", "tools", "shell"]
+    },
+    "mbp-tom": {
+      "host_env": "IP_MBP_TOM",
+      "user_env": "USERNAME_MBP_TOM",
+      "role": "elastic-worker",
+      "required": false,
+      "priority": 30,
+      "capabilities": ["llm-small", "tools", "parallel-worker"]
+    },
+    "mbp-glite": {
+      "host_env": "IP_MBP_GLITE",
+      "user_env": "USERNAME_MBP_GLITE",
+      "role": "elastic-worker",
+      "required": false,
+      "priority": 40,
+      "capabilities": ["llm-small", "tools", "parallel-worker"]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "onshape": {"primary": "product-dev-agent", "secondary": "product-ui-improve-agent"},
+  "charme": {"primary": "product-usability-agent", "secondary": "product-ui-improve-agent"},
+  "glite": {"primary": "product-refactor-debug-agent", "secondary": "product-dev-agent"},
+  "ai-auditing": {"primary": "product-dev-agent", "secondary": "product-refactor-debug-agent"},
+  "homepage": {"primary": "product-usability-agent", "secondary": "product-ui-improve-agent"},
+  "kuri": {"primary": "product-dev-agent", "secondary": "product-ui-improve-agent"},
+  "lingomusic": {"primary": "product-dev-agent", "secondary": "product-refactor-debug-agent"},
+  "freesplit": {"primary": "product-usability-agent", "secondary": "product-dev-agent"},
+  "cmdchronicle": {"primary": "product-dev-agent", "secondary": "product-usability-agent"},
+  "encorediary": {"primary": "product-usability-agent", "secondary": "product-ui-improve-agent"},
+  "papersignal": {"primary": "product-usability-agent", "secondary": "product-refactor-debug-agent"}
+}

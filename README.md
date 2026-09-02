@@ -265,6 +265,66 @@ updating this directory:
 ./install-watcher.sh
 ```
 
+## Studio roles and Mini operator
+
+Install the four reusable product roles on the Studio and attach the assigned
+primary/secondary roles from `project-roles.json` to every project profile:
+
+```bash
+./setup-studio-roles.sh
+./seed-project-tasks.py
+```
+
+The seeder is idempotent. It creates one bounded card per project without a
+dedicated loop, prepares the card's Git worktree, and attaches the assigned
+role skill. Onshape keeps its dedicated implementation/reviewer/watchdog cron
+chain. All other projects run serially through the shared board with
+`kanban.max_in_progress: 1`.
+
+Install the Mac Mini operator from the Studio:
+
+```bash
+./setup-mini-agent.sh
+```
+
+This creates the Mini's `mini-agent` profile, installs a launchd-supervised
+gateway, and schedules a no-LLM health check every 15 minutes. The Mini reaches
+only the allowlisted Studio controller over SSH:
+
+```bash
+mini-agentctl status
+mini-agentctl diagnose
+mini-agentctl gateway-restart
+mini-agentctl cron-list
+mini-agentctl create-loop --project charme \
+  --role product-usability-agent --schedule 'every 30m'
+mini-agentctl cron-pause <job-id>
+mini-agentctl cron-resume <job-id>
+```
+
+`status` includes CPU usage, load average, physical memory, memory pressure,
+and Ollama model/GPU placement. Precise macOS GPU utilization requires
+privileged `powermetrics` and is intentionally not granted to the Mini agent.
+
+### Mini Telegram bot
+
+Use a separate Telegram bot token for the Mini. Reusing the Studio token makes
+the two gateways compete for the same update stream. On the Mini, run the
+profile-scoped setup and enter the token directly in that terminal when asked:
+
+```bash
+ssh tomzhao@10.130.141.146
+~/.hermes/hermes-agent/venv/bin/python -m hermes_cli.main \
+  -p mini-agent gateway setup
+~/.hermes/hermes-agent/venv/bin/python -m hermes_cli.main \
+  -p mini-agent gateway restart
+```
+
+Then open the new bot in Telegram and send `/start`. The `studio-operator`
+skill lets that bot inspect Studio health, summarize blockers, recover the
+gateway, and manage only assigned project-role loops. Never paste the Studio's
+token into the Mini or into chat.
+
 ## SSH prerequisite
 
 Remote execution requires the Studio's own key-based, non-interactive SSH

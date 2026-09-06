@@ -18,6 +18,10 @@ path, test, issue, or log over speculative cleanup.
 5. Exercise boundary cases around empty, malformed, repeated, concurrent,
    offline, slow, and partially completed inputs where relevant.
 
+If no reproducible defect or bounded incomplete refactor exists, end quietly
+after recording that no actionable work remains. Do not create speculative work
+just to produce a report.
+
 Refactor only after behavior is covered. Remove meaningful duplication and
 clarify ownership boundaries, but preserve public APIs unless the task requires
 a migration. Do not combine unrelated cleanup with a bug fix.
@@ -27,3 +31,18 @@ a migration. Do not combine unrelated cleanup with a bug fix.
 Report the reproduced failure, root cause, changed behavior, focused test, wider
 regression check, and unresolved risks. A task is not complete if the original
 failure still reproduces or the defining acceptance check fails.
+
+Before `kanban_complete`, attach a sanitized screenshot, trace, or visual task
+completion snapshot that demonstrates the tested state. Include its relative
+path in the concise completion summary; do not expose credentials or sensitive
+user data.
+
+## Progress Commits
+
+- Once the focused regression passes, commit the bounded repair before moving
+   to another defect. Use a descriptive conventional message naming the repair.
+- The commit body must record the focused command and result plus unresolved
+   risks. Stage only files belonging to that repair; exclude scratch scripts,
+   caches, credentials, generated output, and unrelated worktree changes.
+- When a task produces a second independently verifiable milestone, make a
+   second commit rather than accumulating an opaque batch of changes.

@@ -46,3 +46,11 @@ user data.
    caches, credentials, generated output, and unrelated worktree changes.
 - When a task produces a second independently verifiable milestone, make a
    second commit rather than accumulating an opaque batch of changes.
+
+## Kanban Completion Protocol
+
+- The final tool action must be exactly one `kanban_complete` or
+   `kanban_block` call. Exiting cleanly without it is a protocol violation.
+- Never create a generic recovery card or a scratch successor. Continue only
+   the explicit bounded slice in the current card; block when its acceptance
+   check cannot run.

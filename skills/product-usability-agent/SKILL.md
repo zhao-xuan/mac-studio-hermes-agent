@@ -20,6 +20,9 @@ UI, and established conventions in comparable products.
 4. Rank findings by task failure, data risk, frequency, and effort.
 5. Fix one highest-value issue and repeat the same workflow.
 
+If the core workflow is already usable and no actionable defect can be
+reproduced, record that terminal result and end without a user-facing report.
+
 Do not rely on source inspection alone when the product can be run. Preserve
 user data and avoid changing intended product policy without explicit evidence.
 
@@ -27,3 +30,19 @@ user data and avoid changing intended product policy without explicit evidence.
 
 Report the user/job tested, steps exercised, evidence before and after, exact
 validation, remaining findings, and the next highest-value usability task.
+
+Every completed Kanban task must attach a sanitized before/after screenshot,
+Playwright trace, or visual task-completion snapshot. The completion summary
+must reference that evidence by relative path and remain concise.
+
+## Kanban Completion Protocol
+
+- The final tool action of every run must be exactly one `kanban_complete` or
+   `kanban_block` call. A clean process exit without that terminal call is a
+   protocol failure, even when files or tests changed.
+- Do not create successor cards unless the current card has a verified result;
+   create at most the one successor explicitly required by the card body.
+- Never create or use a scratch workspace for project work. If the card does
+   not point at the project repository, block it with the exact workspace issue.
+- Report evidence paths, focused commands, pass/fail gates, and remaining
+   limitations in the terminal completion call, not only in a prose response.

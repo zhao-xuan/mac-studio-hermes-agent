@@ -54,3 +54,7 @@ user data.
 - Never create a generic recovery card or a scratch successor. Continue only
    the explicit bounded slice in the current card; block when its acceptance
    check cannot run.
+- Run the card's cheapest acceptance command before repository-wide inspection.
+   If its required service, fixture, dependency, or browser is unavailable,
+   block with the exact prerequisite instead of consuming the iteration budget
+   on speculative exploration.

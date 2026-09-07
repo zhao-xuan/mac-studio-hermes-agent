@@ -46,3 +46,10 @@ must reference that evidence by relative path and remain concise.
    not point at the project repository, block it with the exact workspace issue.
 - Report evidence paths, focused commands, pass/fail gates, and remaining
    limitations in the terminal completion call, not only in a prose response.
+- Before any broad UI exploration, run the exact focused acceptance command in
+   the card body. If the command, app, fixture, credentials, or browser setup is
+   unavailable, call `kanban_block` immediately with that prerequisite; do not
+   spend the turn scanning the repository or inventing a replacement workflow.
+- A browser UAT card must finish one observable path in one run. Do not combine
+   route discovery, data seeding, generation, AI quality scoring, persistence,
+   and recovery into one card; those belong in separate dependent cards.
